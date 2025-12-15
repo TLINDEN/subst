@@ -1,9 +1,11 @@
-=head4 subst - commandline tool to replace file contents or file names
+[![status-badge](https://ci.codeberg.org/api/badges/15768/status.svg)](https://ci.codeberg.org/repos/15768)
+
+## subst - commandline tool to replace file contents or file names
 
 This script can be used to replace something in a file or filename by using perl
 regular expressions. It can also be used to rename files based on regexes.
 
-=head4 Usage
+## Usage
 
     Usage: subst  [-M <perl module>] [-t]  -r 's/old/new/<flags>' [ -r '...', ...] [<file> ...     | /regex/]
            subst  [-M <perl module>] [-tR] -m 's/old/new/<flags>' [ -m '...', ...] [<file|dir> ... | /regex/]
@@ -33,38 +35,46 @@ regular expressions. It can also be used to rename files based on regexes.
     
     Substitution regex must be perlish. See 'perldoc perlre' for details.
 
-=head4 Samples
+## Samples
 
 replace "tom" with "mac" in all *.txt files:
 
-   subst -r 's/tom/mac/g' *.txt
+    subst -r 's/tom/mac/g' *.txt
 
 rename all jpg files containing whitespaces:
 
-   subst -m 's/ /_/g' '/.jpg/'
+    subst -m 's/ /_/g' '/.jpg/'
 
 decode base64 encoded contents
 
-   subst -M MIME::Base64 -r 's/([a-zA-Z0-9]*)$/decode_base64($1)/gem' somefile
+    subst -M MIME::Base64 -r 's/([a-zA-Z0-9]*)$/decode_base64($1)/gem' somefile
 
 turn every uri into a link
 
-   subst -M "Regexp::Common qw /URI/" -r 's#($RE{URI}{HTTP})#<a href="$a">link</a>#g' somefile
+    subst -M "Regexp::Common qw /URI/" -r 's#($RE{URI}{HTTP})#<a href="$a">link</a>#g' somefile
 
-=head4 DEPENDENCIES
+## DEPENDENCIES
 
-B<subst> is a perl script and as such needs perl.
+`subst` is a perl script and as such needs perl.
 
-=head4 Installation
+## Installation
 
-Copy L<subst|https://github.com/TLINDEN/subst/blob/main/subst> to B<$HOME/bin/subst>, that's all.
+Copy [subst](subst) to `$HOME/bin/subst`, that's all.
 No additional perl modules are required.
 
-=head4 Version
+## Copyleft and License
 
-1.1.5.
+Copyright (c) 2002-2025 - T.v. Dein
 
-Copyright (c) 2002-2021 - T.v. Dein
+This software is licensed under the GNU GENERAL PUBLIC LICENSE version 3.
 
-=cut
+## Authors
+
+T.v.Dein <tom AT vondein DOT org>
+
+## Project homepage
+
+https://codeberg.org/scip/subst
+
+
 

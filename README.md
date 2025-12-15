@@ -2,6 +2,10 @@
 
 ## subst - commandline tool to replace file contents or file names
 
+> [!CAUTION]
+> This software is now being maintained on [Codeberg](https://codeberg.org/scip/subst/).
+
+
 This script can be used to replace something in a file or filename by using perl
 regular expressions. It can also be used to rename files based on regexes.
 
